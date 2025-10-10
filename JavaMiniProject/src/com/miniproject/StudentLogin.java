@@ -3,12 +3,13 @@ package com.miniproject;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.Scanner;
 
 public class StudentLogin {
 
     public static final String sql = "select * from students where username = ? and passwords = ?";
-	public static void CheckLogin() {
+	public static void CheckLogin() throws SQLException {
 		
 		Scanner sc = new Scanner(System.in);
 		System.out.println("Enter the username :- ");
@@ -43,10 +44,12 @@ public class StudentLogin {
 	    	e.printStackTrace();
 	    }finally {
 			sc.close();
+			con.close();
+			pre.close();
 		}
 	}
 	
-	public static void main(String[] args) {
+	public static void main(String[] args) throws SQLException {
 		
 		CheckLogin();
 		
