@@ -7,7 +7,7 @@ import java.util.Scanner;
 
 public class StudentLogin {
 
-    public static final String sql = "select from * students where username = ? and password = ?";
+    public static final String sql = "select * from students where username = ? and passwords = ?";
 	public static void CheckLogin() {
 		
 		Scanner sc = new Scanner(System.in);
@@ -16,12 +16,14 @@ public class StudentLogin {
 		System.out.println("Enter the password :- ");
 	    String password = sc.nextLine();
 	    
+	    Connection con = null;
+	    PreparedStatement pre = null;
 	    try {
 	    
-	    	  Connection con = ConnectionTest.getConnectionDetails();
-	    	  PreparedStatement pre = con.prepareStatement(sql);
-	    	  pre.setString(3,username);
-	    	  pre.setString(4,password);
+	    	  con = ConnectionTest.getConnectionDetails();
+	    	  pre = con.prepareStatement(sql);
+	    	  pre.setString(1,username);
+	    	  pre.setString(2,password);
 	    	  
 	    	  ResultSet rs = pre.executeQuery();
 	    	  
@@ -39,7 +41,9 @@ public class StudentLogin {
 	    }catch(Exception e ) {
 	    	
 	    	e.printStackTrace();
-	    }
+	    }finally {
+			sc.close();
+		}
 	}
 	
 	public static void main(String[] args) {
