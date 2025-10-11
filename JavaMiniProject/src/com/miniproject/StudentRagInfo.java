@@ -32,6 +32,7 @@ public class StudentRagInfo {
 	
 	// here condition for the data validate...
 	
+	
 	if(!email.contains("@") || !email.contains(".")) {
 		
 		System.out.println("Email is not correct...!");
@@ -49,6 +50,19 @@ public class StudentRagInfo {
 		System.out.println("mobile number must have the 10 digits...!");
 		return;
 	}
+	
+	if(!first_name.matches("[a-zA-Z]+")) {
+	    System.out.println("Invalid First Name! Please enter only alphabets.");
+	    return;
+	}
+
+	
+	if(!last_name.matches("[a-zA-Z]+")) {
+	    System.out.println("Invalid Last Name! Please enter only alphabets.");
+	    return;
+	} 
+	
+	
 	Connection con =null;
 	PreparedStatement pre = null;
 	PreparedStatement pre2 = null;

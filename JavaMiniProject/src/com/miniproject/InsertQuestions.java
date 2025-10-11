@@ -46,10 +46,10 @@ public class InsertQuestions {
 					("insert into Questions(Questions,Op1,Op2,Op3,Op4,Correct_Ans)values(?,?,?,?,?,?)");
 			
 			pre.setString(1, que);
-			pre.setString(2, op1);
-			pre.setString(3, op2);
-			pre.setString(4, op3);
-			pre.setString(5, op4);
+			pre.setString(2, "1. " + op1);
+			pre.setString(3, "2. " + op2);
+			pre.setString(4, "3. " + op3);
+			pre.setString(5, "4. " + op4);
 			if(corOp!=0) {
 				
                 pre.setInt(6, corOp);
@@ -92,8 +92,6 @@ public class InsertQuestions {
 		}
 		catch(RuntimeException e) {
 			System.out.println("Can't make it...Enter the valid input");
-		}finally {
-			sc.close();
 		}
 		}
 	

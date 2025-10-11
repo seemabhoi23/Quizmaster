@@ -8,14 +8,17 @@ import java.util.Scanner;
 
 public class StudentLogin {
 
+	static String username;
+	static String password;
+	
     public static final String sql = "select * from students where username = ? and passwords = ?";
 	public static void CheckLogin() throws SQLException {
 		
 		Scanner sc = new Scanner(System.in);
 		System.out.println("Enter the username :- ");
-		String username = sc.nextLine();
+		username = sc.nextLine();
 		System.out.println("Enter the password :- ");
-	    String password = sc.nextLine();
+	    password = sc.nextLine();
 	    
 	    Connection con = null;
 	    PreparedStatement pre = null;
@@ -31,7 +34,9 @@ public class StudentLogin {
 	    	  if(rs.next()) {
 	    		  
 	    		  System.out.println("Login is successfull, Welcome...!" + rs.getString("username"));
-	    		  
+	    		  System.out.println();
+	    		  AfterLoginSelection.getLoginSelection();
+	    	
 	    	  }
 	    	  
 	    	  else {

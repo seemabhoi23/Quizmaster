@@ -7,6 +7,7 @@ import java.sql.ResultSet;
 public class ScoreAndGrade extends Quiz{
 	
 	static String grade;
+	static String feedback;
 	
 	public static void getScoreDetails() {
 		
@@ -15,16 +16,25 @@ public class ScoreAndGrade extends Quiz{
 	}
 	public static void getGradeDetails() {
 		
+	
 		if(Quiz.Count >=8) {
 			grade="A";
-			System.out.println("Your grade: " + grade);
+			feedback="excellents..!";
 		}else if (Quiz.Count >=5) {
 			grade="B";
-			System.out.println("Your grade: " + grade);
+			feedback="Good..!";
+			
 		}else {
 			grade="C";
-			System.out.println("Your grade: " + grade);
+			feedback="Needs Improvement";			
 		}
+		
+		// display the students score details.. 
+		
+		System.out.println("Your grade: " + Quiz.Count);
+		System.out.println("Your grade: " + grade);
+		System.out.println("Your feedback: " + feedback);
+		
 		
 	}
 	public static void getStoredDetail() {
