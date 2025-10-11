@@ -1,9 +1,9 @@
 package com.miniproject;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.Scanner;
+
 
 public class Quiz {
 	
@@ -38,27 +38,27 @@ public class Quiz {
 				
 				if(ch>=1 && ch<=4) {
 		
-				if(ch==ans){
+				  if(ch==ans){
 					System.out.println("Correct");
 					Count++;
 				
-				}else {
+				    }else {
 					System.out.println("Wrong");
 					System.out.println(ans);
+				  }
 				}
-				}
+				
+				sc.close();
+				con.close();
+				pre.close();
+				rs.close();
+				
 				}catch(Exception e) {
 					System.out.println("Please enter valid option in between 1-4");
 				}
-			
-		       System.out.println();
-				
+		       System.out.println();	
 			}
-			
-			con.close();
-			pre.close();
-			rs.close();
-			
+				
 		}catch(Exception e) {
 			System.out.println(e.getMessage());
 		}
@@ -67,7 +67,6 @@ public class Quiz {
 	}
 	public static void main(String[] args) {
 		getQuiz();
-		
-		
+			
 	}
 }

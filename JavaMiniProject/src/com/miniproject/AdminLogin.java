@@ -55,6 +55,8 @@ public static void checkLogin() throws SQLException {
 	  
 	  if(getLogin(username,password)== true) {
 		  System.out.println("LOGIN SUCEESSFUL....WELCOME :) "+username);
+		  System.out.println();
+		  AfterAdminLogin.getSelection();
 	  }else {
 		  System.out.println("LOGIN REGECTED...CHECK CREDENTIALS ");
 	  }

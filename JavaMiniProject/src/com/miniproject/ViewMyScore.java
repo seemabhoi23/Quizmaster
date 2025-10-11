@@ -1,8 +1,8 @@
 package com.miniproject;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+
 
 public class ViewMyScore {
 	
@@ -11,7 +11,7 @@ public class ViewMyScore {
 		try {
 			
 			Connection con=ConnectionTest.getConnectionDetails();
-		final String sql="select s.total_score,s.grade  "
+		    final String sql="select s.total_score,s.grade  "
 				+ "from score s "
 				+ "inner join students st "
 				+ "on s.student_id=st.student_id "

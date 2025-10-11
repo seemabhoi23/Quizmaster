@@ -1,8 +1,8 @@
 package com.miniproject;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+
 
 public class ScoreAndGrade extends Quiz{
 	
@@ -16,15 +16,14 @@ public class ScoreAndGrade extends Quiz{
 	}
 	public static void getGradeDetails() {
 		
-	
 		if(Quiz.Count >=8) {
 			grade="A";
 			feedback="excellents..!";
-		}else if (Quiz.Count >=5) {
+		  }else if (Quiz.Count >=5) {
 			grade="B";
 			feedback="Good..!";
 			
-		}else {
+		   }else {
 			grade="C";
 			feedback="Needs Improvement";			
 		}
@@ -34,7 +33,6 @@ public class ScoreAndGrade extends Quiz{
 		System.out.println("Your grade: " + Quiz.Count);
 		System.out.println("Your grade: " + grade);
 		System.out.println("Your feedback: " + feedback);
-		
 		
 	}
 	public static void getStoredDetail() {
@@ -55,7 +53,7 @@ public class ScoreAndGrade extends Quiz{
 		pre.setInt(2, Quiz.Count);
 		pre.setString(3, grade);
 		
-		int res=pre.executeUpdate();
+		pre.executeUpdate();
 		System.out.println("Successfullty attend Quiz");
 		}else {
 			System.out.println("Student not found");		
