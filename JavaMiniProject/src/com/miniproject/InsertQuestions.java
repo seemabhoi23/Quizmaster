@@ -8,12 +8,12 @@ import java.util.Scanner;
 
 public class InsertQuestions {
 	
-	
+	static Scanner sc = null;
 	
 	private static void getInsertQuestion() throws SQLException {
 		Connection con  = null;
 		PreparedStatement pre  = null;
-		Scanner sc = new Scanner(System.in);
+		 sc = new Scanner(System.in);
 		System.out.println("Enter the Question Text >>");
 		String que = sc.nextLine();	
 		System.out.println("Enter the option 1>>");
@@ -64,7 +64,7 @@ public class InsertQuestions {
 			System.out.println(e.getMessage());
 			
 		} finally {
-			sc.close();
+			
 			con.close();
 			pre.close();
 		}
@@ -75,9 +75,9 @@ public class InsertQuestions {
 	}
 	public static void getSaveQuestion() throws SQLException {
 		
-		Scanner sc = null;
+		
 		System.out.print("Enter how many Questions want to add>>");
-	     sc = new Scanner(System.in);
+	      sc = new Scanner(System.in);
 		int n =0;
 		try {
 		
@@ -92,6 +92,8 @@ public class InsertQuestions {
 		}
 		catch(RuntimeException e) {
 			System.out.println("Can't make it...Enter the valid input");
+		}finally {
+			sc.close();
 		}
 		}
 	
