@@ -2,6 +2,7 @@ package com.miniproject;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.Scanner;
 
 
@@ -9,21 +10,28 @@ public class Quiz {
 	
 	public static int Count=0;
 
-	public static void getQuiz() {
+	public static void getQuiz() throws SQLException {
 		
 		System.out.println("Attempt a Java-related multiple-choice quiz via console.");
 		System.out.println();
-		
+		Connection con = null;
+		PreparedStatement pre = null;
+		ResultSet rs = null;
+		Scanner sc = null;
+		 int i =1;
 		try {
 			
-			Connection con=ConnectionTest.getConnectionDetails();
-			PreparedStatement pre=con.prepareStatement("select* from Questions");
+			 con=ConnectionTest.getConnectionDetails();
+			 pre=con.prepareStatement("select* from Questions order by RAND()");
 			
-			ResultSet rs=pre.executeQuery();
-			
+			 rs=pre.executeQuery();
+		
 			while(rs.next()) {
-				System.out.print(rs.getString(1));
-				System.out.println(". " + rs.getString(2));
+//				System.out.print(rs.getString(1));
+				
+				
+				
+				System.out.println(i+". " + rs.getString(2));
 				System.out.println("   "+rs.getString(3));
 				System.out.println("   "+rs.getString(4));
 				System.out.println("   "+rs.getString(5));
@@ -31,9 +39,10 @@ public class Quiz {
 				System.out.println();
 				int ans=rs.getInt(7);
 				
-				Scanner sc =new Scanner(System.in);
-				System.out.println("Please Entet correct Answer");
-				try {
+				i++;
+				 sc = new Scanner(System.in);
+				System.out.println("Please Enter Answer : ");
+				
 				int ch=sc.nextInt();
 				
 				if(ch>=1 && ch<=4) {
@@ -44,28 +53,33 @@ public class Quiz {
 				
 				    }else {
 					System.out.println("Wrong");
-					System.out.println(ans);
+					System.out.println("Correct answer is >> "+ans);
 				  }
-				}
-				
-				sc.close();
-				con.close();
-				pre.close();
-				rs.close();
-				
-				}catch(Exception e) {
+				}else {
 					System.out.println("Please enter valid option in between 1-4");
+					
+					
 				}
+				
 		       System.out.println();	
 			}
 				
 		}catch(Exception e) {
 			System.out.println(e.getMessage());
+		}finally {
+			con.close();
+			pre.close();
+			rs.close();
+			sc.close();
 		}
+		System.out.println("-----Quiz Summary-----"+"\n");
 		
+		System.out.println("Total Questions : "+(i-1));
+		System.out.println("Correct Answers : "+Count);
+		System.out.println("Wrong Answers   : " +((i-1)-Count));
 		ScoreAndGrade.getStoredDetail();
 	}
-	public static void main(String[] args) {
+	public static void main(String[] args) throws SQLException {
 		getQuiz();
 			
 	}

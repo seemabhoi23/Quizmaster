@@ -11,7 +11,7 @@ public class ScoreAndGrade extends Quiz{
 	
 	public static void getScoreDetails() {
 		
-		System.out.println("Your Marks: " + Quiz.Count);
+		System.out.println("Your Marks    : " + Quiz.Count);
 
 	}
 	public static void getGradeDetails() {
@@ -30,9 +30,9 @@ public class ScoreAndGrade extends Quiz{
 		
 		// display the students score details.. 
 		
-		System.out.println("Your grade: " + Quiz.Count);
-		System.out.println("Your grade: " + grade);
-		System.out.println("Your feedback: " + feedback);
+//		System.out.println("Your Marks : " + Quiz.Count);
+		System.out.println("Your grade    : " + grade);
+		System.out.println("Your feedback : " + feedback);
 		
 	}
 	public static void getStoredDetail() {
@@ -54,7 +54,7 @@ public class ScoreAndGrade extends Quiz{
 		pre.setString(3, grade);
 		
 		pre.executeUpdate();
-		System.out.println("Successfullty attend Quiz");
+		System.out.println("Successfully attend Quiz");
 		}else {
 			System.out.println("Student not found");		
 		}
