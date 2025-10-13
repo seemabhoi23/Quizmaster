@@ -30,13 +30,14 @@ public class ScoreAndGrade extends Quiz{
 		
 		// display the students score details.. 
 		
-//		System.out.println("Your Marks : " + Quiz.Count);
+		System.out.println("Your Marks    : " + Quiz.Count);
 		System.out.println("Your grade    : " + grade);
 		System.out.println("Your feedback : " + feedback);
 		
 	}
 	public static void getStoredDetail() {
 	
+		getGradeDetails();
 		try {
 		Connection con=ConnectionTest.getConnectionDetails();
 		PreparedStatement pre1=con.prepareStatement("select student_id from students where username=?");
@@ -48,10 +49,11 @@ public class ScoreAndGrade extends Quiz{
 		
 		if(rs.next()) {
 			int studentId=rs.getInt("student_id");
+			
 		
 		pre.setInt(1, studentId);
 		pre.setInt(2, Quiz.Count);
-		pre.setString(3, grade);
+		pre.setString(3,grade);
 		
 		pre.executeUpdate();
 		System.out.println("Successfully attend Quiz");
@@ -63,8 +65,8 @@ public class ScoreAndGrade extends Quiz{
 			System.out.println(e.getMessage());
 		}
 		
-		getScoreDetails();
-		getGradeDetails();
+		
+		
 		
 	}
 	public static void main(String[] args) {

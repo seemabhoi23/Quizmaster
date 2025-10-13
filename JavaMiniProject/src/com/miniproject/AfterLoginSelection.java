@@ -3,17 +3,22 @@ package com.miniproject;
 import java.util.Scanner;
 
 public class AfterLoginSelection {
+	static Scanner sc = null;
 	
 	public static void getLoginSelection() {
 		
 		int a=1;
 		int b=2;
+		int c=3;
+		int d=4;
 		
 		System.out.println(a + ". Attend Quiz");
 		System.out.println(b + ". View Score History");
+		System.out.println(c + ". View Top Scorer");
+		System.out.println(d + ". Exit");
 		
-		Scanner sc=new Scanner(System.in);
-		System.out.println("Please enter your choice between 1 or 2");
+		 sc=new Scanner(System.in);
+		System.out.println("Please enter your choice from the above options (1-4) ");
 		
 		try {
 		int res=sc.nextInt();
@@ -22,11 +27,18 @@ public class AfterLoginSelection {
 		  Quiz.getQuiz();
 		}else if(res==b) {
 			ViewMyScore.getScore();
-		}else {
+		}else if(res==c) {
+			ViewTopScore.displayTopScorers();
+		}else if(res==d) {
+			UserEnhancment.exit();
+		}
+		else {
 			System.out.println("Invalid Input");
 		}
 		}catch(Exception e) {
-			System.out.println("Please Enter valid choice either 1 or 2");
+			System.out.println("Please Enter valid choice (1-4)");
+		}finally {
+			sc.close();
 		}
 	}
 

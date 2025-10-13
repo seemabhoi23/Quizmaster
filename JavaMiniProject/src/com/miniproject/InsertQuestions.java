@@ -2,6 +2,7 @@ package com.miniproject;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -13,6 +14,7 @@ public class InsertQuestions {
 	private static void getInsertQuestion() throws SQLException {
 		Connection con  = null;
 		PreparedStatement pre  = null;
+		PreparedStatement pre2 =null;
 		 sc = new Scanner(System.in);
 		System.out.println("Enter the Question Text >>");
 		String que = sc.nextLine();	
@@ -44,6 +46,12 @@ public class InsertQuestions {
 			con = ConnectionTest.getConnectionDetails();
 			pre = con.prepareStatement
 					("insert into Questions(Questions,Op1,Op2,Op3,Op4,Correct_Ans)values(?,?,?,?,?,?)");
+			pre2 = con.prepareStatement("select Questions from questions");
+			ResultSet rs = pre2.executeQuery();
+			if(rs.next()) {
+				System.out.println("Question is already present...Try to add another");
+			}
+			else {
 			
 			pre.setString(1, que);
 			pre.setString(2, "1. " + op1);
@@ -57,7 +65,7 @@ public class InsertQuestions {
 			    System.out.println("Insertion Done for Question");
 			
 		    }
-			
+			}
 			
 			
 		} catch (SQLException e) {

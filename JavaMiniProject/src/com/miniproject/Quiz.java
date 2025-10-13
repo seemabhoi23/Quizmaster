@@ -56,8 +56,29 @@ public class Quiz {
 					System.out.println("Correct answer is >> "+ans);
 				  }
 				}else {
+					
 					System.out.println("Please enter valid option in between 1-4");
 					
+					
+					do {
+					System.out.println("Re-enter the valid option : ");
+					 int retry = sc.nextInt();
+					
+						if(retry>=1 && retry<=4) {
+							
+							if(retry==ans){
+								System.out.println("Correct");
+								Count++;
+							  
+							    }else {
+								System.out.println("Wrong");
+								System.out.println("Correct answer is >> "+ans);
+							  }
+						
+							break;
+						}
+							  
+					}while(true);
 					
 				}
 				

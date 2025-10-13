@@ -68,10 +68,10 @@ public class EditQuestion {
 		
 		PreparedStatement pre1=con.prepareStatement("update Questions set Op1=?, Op2=?, Op3=?, Op4=?, Correct_Ans=? where Id=?");
 		
-		pre1.setString(1, op1);
-		pre1.setString(2, op2);
-		pre1.setString(3, op3);
-		pre1.setString(4, op4);
+		pre1.setString(1,"1. "+ op1);
+		pre1.setString(2,"2. "+ op2);
+		pre1.setString(3,"3. "+ op3);
+		pre1.setString(4,"4. "+ op4);
 		pre1.setString(5, op5);
 		pre1.setInt(6, qid);
 		

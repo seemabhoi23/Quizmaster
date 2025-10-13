@@ -7,14 +7,17 @@ import java.sql.SQLException;
 import java.util.Scanner;
 
 public class AdminRegistration {
-
 	
+	
+	static String username ;
+   static String email;
+   static String mobNum;
 	
 	static Scanner sc = null;
 	
-	private static boolean checkUserAvailability(String username , String email ,String mobNum) {
+	private static boolean  checkUserAvailability() {
 		
-		
+		 
 		try {
 			Connection con = ConnectionTest.getConnectionDetails();
 			
@@ -31,16 +34,66 @@ public class AdminRegistration {
 			ResultSet rs2 =pre2.executeQuery();
 			ResultSet rs3 =pre3.executeQuery();
 			if(rs.next()) {
-				System.out.println("Username is already taken...Try  another Username");
-				return false;
+				System.out.println("Username is already taken...try another");
+				do {
+				System.out.println("Re-Enter the UserName..");
+				 username = sc.nextLine();
+				if(checkUserAvailability()==true) {
+					return true;
+					
+				}
+				
+				}while(true);
+				
+			
+			
 				
 				
 			}else if(rs2.next()) {
-				System.out.println("E-mail is already registered with another ID....");
-				return false ;
+				System.out.println("Email is already register..");
+				do {
+					System.out.println("Re-Enter the E-mail : ");
+					email = sc.nextLine();
+					 if(!email.contains("@") || !email.contains(".")) {
+						 System.out.println("Invalid Email");
+						 do {
+							 System.out.println("Re-Enter the Email");
+							 email =sc.nextLine();
+							 if(email.contains("@")&& email.contains(".")) {
+								 break;
+							 }
+							 
+							 
+						 }while(true);
+					 }				
+					  if(checkUserAvailability()==true) {
+						return true;
+					}
+				}while(true);
+				
+				
 			}else if(rs3.next()){
-				System.out.println("Mobile_Number is already registered with another ID....");
-				return false;
+				System.out.println("Mobile_Number is already register..");
+				do {
+					System.out.println("Re-Emter the Mobile_Number : ");
+					mobNum = sc.nextLine();
+					if(mobNum.length()!=10) {
+						System.out.println("Mobile_Number Should have 10 digits..");
+						do {
+							System.out.println("Re-Enter the Mobile_Number : ");
+							mobNum = sc.nextLine();
+							if(mobNum.length()==10) {
+								break;
+							}
+						}while(true);
+					}
+					if(checkUserAvailability() == true) {
+						return true;
+					}
+				}while(true);
+				
+				
+				
 				
 			}
 			
@@ -89,68 +142,143 @@ public class AdminRegistration {
 		
 	}
 	
-	public static String getRegister() {
+	public static void getRegister() {
 		sc  = new Scanner(System.in);
 		System.out.println("Enter the First_Name : ");
-		String firstName = sc.nextLine();
-		if(!firstName.matches("[a-zA-Z]+")) {
+		String first = sc.nextLine();
+		String first_name = first.substring(0, 1).toUpperCase()+ first.substring(1).toLowerCase();
+		if(!first_name.matches("[a-zA-Z]+")) {
 		    System.out.println("Invalid First Name! Please enter only alphabets.");
-		    return"";
+		   
+		    do {
+		    System.out.println("Re-Enter the First_Name : ");
+		    String refristName = sc.nextLine();
+		    if(refristName.matches("[a-zA-Z]+")) {
+		    	first=refristName;
+		    	break;
+		    }
+		    }while(true);
+		    
+		   
+		   
 		}
 		
 		System.out.println("Enter the Last_Name :  ");
-		String lastName = sc.nextLine();
-		if(!lastName.matches("[a-zA-Z]+")) {
+		String last = sc.nextLine();
+		String last_name = last.substring(0, 1).toUpperCase()+ last.substring(1).toLowerCase();
+		if(!last_name.matches("[a-zA-Z]+")) {
 		    System.out.println("Invalid Last Name! Please enter only alphabets.");
-		    return "" ;
+		    
+		    do {
+			    System.out.println("Re-Enter the Last_Name : ");
+			    String relastName = sc.nextLine();
+			    if(relastName.matches("[a-zA-Z]+")) {
+			    	last=relastName;
+			    	break;
+			    }
+			    }while(true);
+		   
+		   
 		} 
+		
 		System.out.println("Enter the Username : ");
-		String username = sc.nextLine();
-		if(!username.contains("@") && !username.contains("$") ) {
-			System.out.println("Use the special symbol '@' or '$' in Username... ");
-			return "";
-			
-		}
+		username = sc.nextLine();
+		
 		System.out.println("Enter the Password : ");
 		String password = sc.nextLine();
 		 if(password.length() < 8) {
 			System.out.println("Password should be of 8 characters...");
-			return "";
+			
+			do {
+			 System.out.println("Re-Enter the password : ");
+			    String repass = sc.nextLine();
+			    if(password.length()>=8) {
+			    	password = repass;
+			    	break;
+			    }
+			    
+			}while(true);
 		}
 		 
 		System.out.println("Enter the City : ");
 		String city = sc.nextLine();
+		String City = city.substring(0, 1).toUpperCase()+city.substring(1).toLowerCase();
+		if(!City.matches("[a-zA-Z]+")) {
+		    System.out.println("Invalid City ! Please enter only alphabets.");
+		    do {
+		    System.out.println("Re-Enter the City : ");
+		    String recity = sc.nextLine();
+		    if(recity.matches("[a-zA-Z]+")) {
+		    	city = recity;
+		    	break;
+		    }
+		    }while(true);
+		    
+		   
+		} 
 		
 		System.out.println("Enter the E-mail : ");
-		String email =sc.nextLine();
+		 email =sc.nextLine();
 		 if(!email.contains("@") || !email.contains(".")) {
 			System.out.println("Invalid E-mail");
-			return "" ;
+			
+			do {
+			 System.out.println("Re-Enter the E-mail : ");
+			    String reemail = sc.nextLine();
+			    if(reemail.contains("@")&& reemail.contains(".")) {
+			    	email=reemail;
+			    	break;
+			    }
+			}while(true);
+		
 		}
 		 
 		System.out.println("Enter the Mobile_Number : ");
-		String mobNum = sc.nextLine();
-		 if(mobNum.length() != 10) {
-			System.out.println("Mobile_Number should have 10 digits...");
-			return "" ;
-		}
+		 mobNum = sc.nextLine();
+		 if (mobNum.matches("[a-zA-Z]+") || mobNum.length() != 10 ) {
+			 if(mobNum.matches("[a-zA-Z]+") ) {
+			System.out.println("Mobile_Number should have only digits...");
+			do {
+				System.out.println("Re-Enter the Mobile_Number :");
+				String remobile = sc.nextLine();
+				if(!remobile.matches("[a-zA-Z]+")) {
+					mobNum = remobile;
+					break;
+				}
+			}while(true);
+			} if(mobNum.length() != 10 ) {
+				System.out.println("Mobile_Number should have 10 digits...");
+				do {
+				 System.out.println("Re-Enter the Mobile_Number : ");
+				    String remobile = sc.nextLine();
+				    if(remobile.length() ==10) {
+				    	mobNum=remobile;
+				    	break;
+				    }
+				}while(true);
+				
+			}
+			
+		} 
 		
 		System.out.println("Enter the Pass Key : ");
 		String passkey = sc.nextLine();
 		String pass = "GroupA2025";
 		
+		System.out.println("");
+		
 	if(passkey.equals(pass)) {
 		
+		  if(checkUserAvailability() == true) {
+			  getSaveAdmin(first_name, last_name, username, password, City, email, mobNum);
+		  }
 		
-		if(checkUserAvailability(username, email, mobNum) == true) {
-		getSaveAdmin(firstName, lastName, username, password, city, email, mobNum);
-		}
-		return"";
+		
 	}else {
 		System.out.println("PASS KEY DOESN'T MATCH....YOU CAN'T REGISTER :( ");
 	}
 		
-	return "";
+	
 	}
 	public static void main(String[] args) {
 		getRegister();
