@@ -9,7 +9,7 @@ import java.util.Scanner;
 public class AdminLogin {
 
 	
-//	  static Scanner sc = null;
+	  static Scanner sc = null;
 	
  private static boolean getLogin(String username , String password) throws SQLException {
 	  
@@ -37,15 +37,16 @@ public class AdminLogin {
 		e.printStackTrace();
 	}finally {
 		
-//		con.close();
-//		pre.close();
+		con.close();
+		pre.close();
 	}
 	  return false;
 }
 
 public static void checkLogin() throws SQLException {
 	  
-	     Scanner sc = new Scanner(System.in);
+	      sc = new Scanner(System.in);
+	     System.out.println("[-----ADMIN_LOGIN-----]");
 	  System.out.println("Enter the Username : ");
 	  String  username  = sc.nextLine();
 	  System.out.println("Enter the Password : ");

@@ -20,26 +20,33 @@ public class AfterLoginSelection {
 		 sc=new Scanner(System.in);
 		System.out.println("Please enter your choice from the above options (1-4) ");
 		
+		
 		try {
 		int res=sc.nextInt();
+		System.out.println("");
 		
 		if (res==a) {
 		  Quiz.getQuiz();
+		  
 		}else if(res==b) {
 			ViewMyScore.getScore();
 		}else if(res==c) {
 			ViewTopScore.displayTopScorers();
+			System.out.println("");
+			
 		}else if(res==d) {
-			UserEnhancment.exit();
+			  System.out.println("------THANKYOU FOR VISITING THE QUIZ MASTER'S USER SECTION------- (^-^) ");
+//			UserEnhancment.exit();
 		}
 		else {
 			System.out.println("Invalid Input");
 		}
 		}catch(Exception e) {
 			System.out.println("Please Enter valid choice (1-4)");
-		}finally {
-			sc.close();
 		}
+//		finally {
+//			sc.close();
+//		}
 	}
 
 }

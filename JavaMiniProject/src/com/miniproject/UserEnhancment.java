@@ -48,9 +48,9 @@ public class UserEnhancment {
         }
 	}
 	
-	public static boolean retryOption(String operationName) {
+	public static boolean retryOption() {
         while (true) {
-            System.out.print("\n" + operationName + " failed. Do you want to retry? (Yes/No): ");
+            System.out.print("\n" +"  Do you want to retry? (Yes/No): ");
             String choice = sc.nextLine().trim().toUpperCase();
 
             switch (choice) {
@@ -68,6 +68,7 @@ public class UserEnhancment {
 	public static void exit() {
 		
 		System.out.println("------THANKYOU FOR VISITING THE QUIZ MASTER------- (^-^)");
+		
 		
 	}
 	public static void main(String[] args) {

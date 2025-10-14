@@ -85,7 +85,7 @@ public class EditQuestion {
 		con.close();
 		pre.close();
 		rs.close();
-		sc.close();
+//		sc.close();
 		
 		    }catch(Exception e) {
 			System.out.println(e.getMessage());

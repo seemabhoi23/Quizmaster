@@ -3,8 +3,6 @@ package com.miniproject;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.LinkedHashSet;
-import java.util.Set;
 
 
 public class ViewTopScore {

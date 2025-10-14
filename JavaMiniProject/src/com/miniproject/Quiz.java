@@ -91,7 +91,7 @@ public class Quiz {
 			con.close();
 			pre.close();
 			rs.close();
-			sc.close();
+//			sc.close();
 		}
 		System.out.println("-----Quiz Summary-----"+"\n");
 		

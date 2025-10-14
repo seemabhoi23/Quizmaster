@@ -24,7 +24,7 @@ public class DeleteQuestion {
 		
 		con.close();
 		pre.close();
-		sc.close();
+//		sc.close();
 		
 		}catch(Exception e) {
 			System.out.println(e.getMessage());

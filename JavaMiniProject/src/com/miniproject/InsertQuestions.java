@@ -46,7 +46,8 @@ public class InsertQuestions {
 			con = ConnectionTest.getConnectionDetails();
 			pre = con.prepareStatement
 					("insert into Questions(Questions,Op1,Op2,Op3,Op4,Correct_Ans)values(?,?,?,?,?,?)");
-			pre2 = con.prepareStatement("select Questions from questions");
+			pre2 = con.prepareStatement("select * from questions where Questions=?");
+			pre2.setString(1,que );
 			ResultSet rs = pre2.executeQuery();
 			if(rs.next()) {
 				System.out.println("Question is already present...Try to add another");
@@ -100,9 +101,10 @@ public class InsertQuestions {
 		}
 		catch(RuntimeException e) {
 			System.out.println("Can't make it...Enter the valid input");
-		}finally {
-			sc.close();
 		}
+//		finally {
+//			sc.close();
+//		}
 		}
 	
 	

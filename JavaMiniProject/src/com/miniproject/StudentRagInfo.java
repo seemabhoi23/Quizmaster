@@ -7,14 +7,16 @@ import java.sql.SQLException;
 import java.util.Scanner;
 
 public class StudentRagInfo {
-
+	static Scanner sc = null;
 	public static final String sql = ("insert into students(first_name,last_name,username,passwords,city,email,mobile_number) values(?,?,?,?,?,?,?)");
 	
 	public static void getStudentInfo() throws SQLException {
 
     // user input...
-	Scanner sc = new Scanner(System.in);
+	 sc = new Scanner(System.in);
+	System.out.println("[-----USER_REGISTRATION FORM-----]");
 	System.out.println("Hii student for entering the Quiz you have to register first...!");
+	System.out.println("");
 	System.out.println("Enter the first name :- ");
 	String first_name = sc.nextLine();
 	String firstName = first_name.substring(0, 1).toUpperCase()+ first_name.substring(1).toLowerCase();
@@ -109,8 +111,8 @@ public class StudentRagInfo {
 	    	System.out.println("Mobile Number is alredy registered with another ID...Try another Mobile Number");
 	    }
 	    else {
-         int result = pre.executeUpdate();
-	     System.out.println("Student data is Successfully inserted into the db " + result);
+          pre.executeUpdate();
+	     System.out.println("{------REGISTRATION SUCCESSFULL------(^-^) }");
 	    }
 	     
 	    

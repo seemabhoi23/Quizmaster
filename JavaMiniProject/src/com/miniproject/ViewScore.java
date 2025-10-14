@@ -24,9 +24,9 @@ public class ViewScore {
 		 rs  = pre.executeQuery();
 		while(rs.next()) {
 			
-			System.out.print("Stuent_ID = "+rs.getInt(1) +"|");
-			System.out.print("Total_Score = "+rs.getInt(2)+ "|");
-			System.out.println("Grade = "+rs.getString(3)+"|");
+			System.out.print("Stuent_ID = "+rs.getInt("student_id") +"|");
+			System.out.print("Total_Score = "+rs.getInt("total_score")+ "|");
+			System.out.println("Grade = "+rs.getString("grade")+"|");
 			
 			
 		}
@@ -94,7 +94,7 @@ public class ViewScore {
 			System.out.println(e.getMessage());
 		}finally {
 			con.close();
-			sc.close();
+//			sc.close();
 			pre.close();
 			
 		}

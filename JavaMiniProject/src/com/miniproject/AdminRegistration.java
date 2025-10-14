@@ -135,15 +135,18 @@ public class AdminRegistration {
 		}catch(SQLException s) {
 			System.out.println(s.getMessage());
 			
-		}finally {
-			sc.close();
 		}
+//		finally {
+//			sc.close();
+//		}
 		
 		
 	}
 	
 	public static void getRegister() {
 		sc  = new Scanner(System.in);
+		System.out.println("[-----ADMIN_REGISTRATION FORM-----]");
+		System.out.println("");
 		System.out.println("Enter the First_Name : ");
 		String first = sc.nextLine();
 		String first_name = first.substring(0, 1).toUpperCase()+ first.substring(1).toLowerCase();
