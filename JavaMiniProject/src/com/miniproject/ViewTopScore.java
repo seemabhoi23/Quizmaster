@@ -16,12 +16,16 @@ public class ViewTopScore {
 			
 		Connection con = ConnectionTest.getConnectionDetails();
 		PreparedStatement pre  = con.prepareStatement(sql);
+	
 		pre.setInt(1,10);
-		ResultSet rs = pre.executeQuery();
 		
-		System.out.println("Top Scoring Students are below...>>> ");
+		ResultSet rs = pre.executeQuery();
+		boolean b=false;
+		
 		while(rs.next()) {
+			b=true;
 			
+			System.out.println("Top Scoring Students are below...>>> ");
 			
 			String first_name = rs.getString("first_name");
 			String last_name = rs.getString("last_name");
@@ -29,7 +33,9 @@ public class ViewTopScore {
 			
 			System.out.println(first_name + " " + last_name + " [ score :- "  + total_score +" ]");
 		}
-		 
+		 if(!b){
+			System.out.println("No Student Found with Top score 10"); 
+		 }
 		 
 		}catch(Exception e) {
 			

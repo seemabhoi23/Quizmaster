@@ -82,6 +82,8 @@ public class ViewScore {
 					}else {
 						System.out.println("Student With ID "+id+" doesn't exist  ");
 					}
+
+	    	 
 	     }catch(NullPointerException n) {
 	    	System.out.println("");
 	    	 

@@ -22,6 +22,8 @@ public class DeleteQuestion {
 		pre.executeUpdate();
 		System.out.println("Successfully Deleted");
 		
+		System.out.println();
+		
 		con.close();
 		pre.close();
 //		sc.close();

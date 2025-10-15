@@ -28,10 +28,12 @@ public class ViewMyScore {
 			b=true;
 			System.out.println("Your Score: " + rs.getInt("total_score"));
 			System.out.println("Your grade: " + rs.getString("grade"));
+			System.out.println();
 		}
 		if(!b) {
 			System.out.println("Enter Valid Username and Password");
 		}
+			System.out.println();
 			
 		}catch(Exception e) {
 			System.out.println(e.getMessage());

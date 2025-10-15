@@ -57,9 +57,11 @@ public class ScoreAndGrade extends Quiz{
 		
 		pre.executeUpdate();
 		System.out.println("Successfully attend Quiz");
+		System.out.println();
 		}else {
 			System.out.println("Student not found");		
 		}
+		System.out.println();
 		
 		}catch(Exception e) {
 			System.out.println(e.getMessage());

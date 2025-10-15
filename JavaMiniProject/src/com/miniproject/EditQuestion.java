@@ -77,10 +77,12 @@ public class EditQuestion {
 		
 		pre1.executeUpdate();
 		System.out.println("successfully Updated");
+		System.out.println();
 		
 		    }else {
 			System.out.println("No Question Found with this ID");
 		  }
+		  System.out.println();
 		}
 		con.close();
 		pre.close();

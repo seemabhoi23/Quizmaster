@@ -67,7 +67,7 @@ public class StudentRagInfo {
 		System.out.println("mobile number must have the 10 digits...!");
 		return;
 	}
-	
+	System.out.println();
 	
 
 
@@ -109,12 +109,13 @@ public class StudentRagInfo {
 	    	System.out.println("Email "+email+" isn't avaiable...Try another email");
 	    }else if(rs3.next()) {
 	    	System.out.println("Mobile Number is alredy registered with another ID...Try another Mobile Number");
+	    	System.out.println();
 	    }
 	    else {
           pre.executeUpdate();
 	     System.out.println("{------REGISTRATION SUCCESSFULL------(^-^) }");
 	    }
-	     
+	     System.out.println();
 	    
 	    }catch(Exception e) {
 		

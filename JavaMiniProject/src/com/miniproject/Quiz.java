@@ -99,6 +99,7 @@ public class Quiz {
 		System.out.println("Correct Answers : "+Count);
 		System.out.println("Wrong Answers   : " +((i-1)-Count));
 		ScoreAndGrade.getStoredDetail();
+		System.out.println();
 	}
 	public static void main(String[] args) throws SQLException {
 		getQuiz();
