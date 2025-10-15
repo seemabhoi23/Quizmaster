@@ -24,11 +24,14 @@ public class ViewMyScore {
 		ResultSet rs=ps.executeQuery();
 		
 		boolean b=false;
+		int i=1;
 		while(rs.next()) {
 			b=true;
+			System.out.println("Quiz : "+i);
 			System.out.println("Your Score: " + rs.getInt("total_score"));
 			System.out.println("Your grade: " + rs.getString("grade"));
 			System.out.println();
+			i++;
 		}
 		if(!b) {
 			System.out.println("Enter Valid Username and Password");

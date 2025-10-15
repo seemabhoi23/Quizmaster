@@ -45,7 +45,7 @@ public class StudentLogin {
 	    	  
 	    	  else {
 	    		  
-	    		  System.out.println("Invalid you have to enter the correct username and passsword...!");
+	    		  System.out.println("LOGIN REGECTED...CHECK CREDENTIALS ");
 	    		  System.out.println("");
 	    		  
 	    	  }
@@ -67,18 +67,13 @@ public class StudentLogin {
 				String ans = sc.nextLine();
 				System.out.println("");
 				
-				switch (ans) {
-				case "Yes":{
-					        return  true;
-				            }
-				case "No" :{
-					        return   false;
-				}
-
-				default:
+				if(ans.equalsIgnoreCase("Yes")) {
+					return true;
+				}else if(ans.equalsIgnoreCase("No")) {
+					return false;
+				}else {
 					System.out.println(" Invalid input! Please enter Yes or No. ");
 				}
-				
 			}
 		
 		

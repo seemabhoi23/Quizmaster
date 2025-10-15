@@ -6,9 +6,10 @@ import java.util.Scanner;
 
 public class DeleteQuestion {
 	
+	static Scanner sc = null;
 	public static void getDelete() {
 		
-		Scanner sc=new Scanner(System.in);
+		 sc=new Scanner(System.in);
 		System.out.println("Please enter question ID which want delete");
 		int qid=sc.nextInt();
 		sc.nextLine();

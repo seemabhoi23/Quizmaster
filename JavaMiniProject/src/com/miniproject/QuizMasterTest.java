@@ -171,17 +171,7 @@ public class QuizMasterTest {
 				String ans = sc.next();
 				System.out.println("");
 				
-//				switch (ans) {
-//				case "Yes":{
-//					        return  false;
-//				            }
-//				case "No" :{
-//					        return  true;
-//				}
-//
-//				default:
-//					System.out.println(" Invalid input! Please enter Yes or No. ");
-//				}
+
 				if(ans.equalsIgnoreCase("Yes")) {
 					return false;
 				}else if(ans.equalsIgnoreCase("No")) {
@@ -200,17 +190,7 @@ public class QuizMasterTest {
 				System.out.println("Do You Want to exit QUIZ MASTER ADMIN SECTION (Yes/No)");
 				String ans = sc.next();
 				System.out.println("");
-//				switch (ans) {
-//				case "Yes":{
-//					        return  false;
-//				            }
-//				case "No" :{
-//					        return  true;
-//				}
-//
-//				default:
-//					System.out.println(" Invalid input! Please enter Yes or No. ");
-//				}
+
 				if(ans.equalsIgnoreCase("Yes")) {
 					return false;
 				}else if(ans.equalsIgnoreCase("No")) {
@@ -231,20 +211,9 @@ public class QuizMasterTest {
 			String ans = sc.next();
 			System.out.println("");
 			
-//			switch (ans) {
-//			case "Yes":{
-//				  System.out.println("    !        SUCCCESSFULLY EXITED          !");
-//				        return  false;
-//			            }
-//			case "No" :{
-//				        return  true;
-//			}
-//
-//			default:
-//				System.out.println(" Invalid input! Please enter Yes or No. ");
-//			}
+
 			if(ans.equalsIgnoreCase("Yes")) {
-				System.out.println("    !        SUCCCESSFULLY EXITED          !");
+				System.out.println("    !        SUCCCESSFULLY EXITED  THE APPLICATION        !");
 				return false;
 			}else if(ans.equalsIgnoreCase("No")) {
 				return true;

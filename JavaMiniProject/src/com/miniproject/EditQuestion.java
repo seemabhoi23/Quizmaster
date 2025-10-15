@@ -6,13 +6,13 @@ import java.util.Scanner;
 
 
 public class EditQuestion {
-	
+	static Scanner sc = null;
 	public static void getEdit() {
 		
 		int a=1;
 		int b=2;
 		
-		Scanner sc=new Scanner(System.in);
+		 sc=new Scanner(System.in);
 		System.out.println("Please enter question ID which want edit");
 		int qid=sc.nextInt();
 		sc.nextLine();

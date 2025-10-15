@@ -46,6 +46,7 @@ public class AdminLogin {
 public static void checkLogin() throws SQLException {
 	  
 	      sc = new Scanner(System.in);
+	   do {   
 	     System.out.println("[-----ADMIN_LOGIN-----]");
 	  System.out.println("Enter the Username : ");
 	  String  username  = sc.nextLine();
@@ -58,10 +59,33 @@ public static void checkLogin() throws SQLException {
 		  System.out.println("LOGIN SUCEESSFUL....WELCOME :) "+username);
 		  System.out.println();
 		  AfterAdminLogin.getSelection();
+		  break;
 	  }else {
 		  System.out.println("LOGIN REGECTED...CHECK CREDENTIALS ");
+		  System.out.println("");
 	  }
+	   }while(retryAdminLogin())  ;
 	  
+	  
+}
+private static boolean retryAdminLogin() {
+	 sc = new Scanner(System.in);
+		while(true) {
+			System.out.println("Retry Login (Yes/No)");
+			String ans = sc.nextLine();
+			System.out.println("");
+			
+			if(ans.equalsIgnoreCase("Yes")) {
+				return true;
+			}else if(ans.equalsIgnoreCase("No")) {
+				return false;
+			}else {
+				System.out.println(" Invalid input! Please enter Yes or No. ");
+			}
+			
+		}
+	
+	
 }
 public static void main(String[] args) throws SQLException {
 	

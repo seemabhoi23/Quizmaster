@@ -87,7 +87,7 @@ public class InsertQuestions {
 		
 		System.out.print("Enter how many Questions want to add>>");
 	      sc = new Scanner(System.in);
-		int n =0;
+		int n = 0;
 		try {
 		
 		
@@ -102,9 +102,7 @@ public class InsertQuestions {
 		catch(RuntimeException e) {
 			System.out.println("Can't make it...Enter the valid input");
 		}
-//		finally {
-//			sc.close();
-//		}
+
 		}
 	
 	
